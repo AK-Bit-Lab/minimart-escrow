@@ -421,6 +421,11 @@ export async function createTokenEscrow(input: {
   });
 }
 
+/**
+ * Releases the funds of a funded escrow to the seller. Callable by the buyer
+ * (signals satisfaction) or by the configured arbiter. Returns the pending
+ * write contract request.
+ */
 export async function releaseEscrow(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
