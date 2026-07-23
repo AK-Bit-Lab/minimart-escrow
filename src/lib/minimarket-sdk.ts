@@ -151,6 +151,10 @@ export function isValidEscrowAmount(value: string | undefined | null): boolean {
   return Number(normalized) > 0;
 }
 
+/**
+ * Returns the on-chain decimals for a given escrow token symbol.
+ * CELO uses 18 decimals; stablecoins use their respective token decimals.
+ */
 export function decimalsForSymbol(symbol: EscrowTokenSymbol): number {
   if (symbol === "CELO") return 18;
   return MINI_STABLECOINS[symbol].decimals;
