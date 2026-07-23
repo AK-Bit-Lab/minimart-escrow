@@ -370,6 +370,11 @@ export async function approveEscrowToken(input: {
   });
 }
 
+/**
+ * Creates a new escrow funded with native CELO. The `amount` is sent as
+ * `msg.value` along with the transaction. `dealHash` should be produced via
+ * `createDealHash` so the same deal parameters always resolve to the same id.
+ */
 export async function createNativeEscrow(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
