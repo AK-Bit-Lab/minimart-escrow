@@ -205,8 +205,10 @@ export function parseEscrowAmount(amount: string, symbol: EscrowTokenSymbol): bi
 }
 
 /**
- * Formats a raw token amount (bigint) into a human-readable string with up to 4 fraction digits.
- * Trailing zeros in the fractional part are trimmed.
+ * Formats a raw token amount (bigint) into a human-readable decimal string
+ * using the correct decimals for `symbol`. The fractional part is capped at
+ * 4 digits and trailing zeros are trimmed so the output stays compact for
+ * UI display (e.g. `1.5` instead of `1.5000`).
  */
 export function formatEscrowAmount(value: bigint, symbol: EscrowTokenSymbol): string {
   const raw = formatUnits(value, decimalsForSymbol(symbol));
