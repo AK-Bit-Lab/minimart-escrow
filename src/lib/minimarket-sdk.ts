@@ -174,8 +174,10 @@ export function normalizeAmount(value: string): string {
 }
 
 /**
- * Returns true when the input string is a valid escrow amount (non-empty, positive, decimal).
- * Does not throw; use this for input gating before calling normalizeAmount.
+ * Non-throwing validator for user-entered escrow amounts. Returns true when
+ * the input is a non-empty, positive decimal with at most 18 fractional
+ * digits (matching `normalizeAmount`'s rules). Use this for input gating
+ * before calling `normalizeAmount` or `parseEscrowAmount`.
  */
 export function isValidEscrowAmount(value: string | undefined | null): boolean {
   if (!value) return false;
