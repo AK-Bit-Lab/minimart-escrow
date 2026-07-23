@@ -115,6 +115,13 @@ export const MINI_MARKET_ESCROW_ABI = [
   },
   {
     type: "function",
+    name: "owner",
+    inputs: [],
+    outputs: [{ name: "", type: "address", internalType: "address" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
     name: "createNativeEscrow",
     inputs: [
       { name: "seller", type: "address", internalType: "address" },
