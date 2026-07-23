@@ -242,6 +242,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         }
     }
 
+    /// @dev Loads an escrow and reverts unless it exists and is still in the Funded state.
     function _escrowFunded(uint256 escrowId) internal view returns (Escrow storage escrow) {
         escrow = escrows[escrowId];
         require(escrow.buyer != address(0), "ESCROW_MISSING");
