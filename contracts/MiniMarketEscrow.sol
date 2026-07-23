@@ -142,6 +142,14 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         }
     }
 
+    /// @notice Returns aggregate escrow metrics for the marketplace dashboard.
+    /// @param token Stable token address to scope token TVL and volume to.
+    /// @return escrowCount Total escrows ever created.
+    /// @return closedCount Total escrows that have been released, refunded, or resolved.
+    /// @return nativeTvl Current CELO value locked in active escrows.
+    /// @return nativeVolume Lifetime CELO volume settled through the contract.
+    /// @return tokenTvl Current value of `token` locked in active escrows.
+    /// @return tokenVolume Lifetime volume of `token` settled through the contract.
     function marketSnapshot(address token)
         external
         view
