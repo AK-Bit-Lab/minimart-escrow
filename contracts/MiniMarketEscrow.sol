@@ -238,6 +238,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         }
     }
 
+    /// @dev Transfers `amount` of `token` (or native CELO when token is zero) to `recipient`.
     function _transferValue(address token, address payable recipient, uint256 amount) internal {
         if (token == address(0)) {
             (bool sent, ) = recipient.call{value: amount}("");
