@@ -143,7 +143,10 @@ export function normalizeText(value: string | undefined | null, fallback = ""): 
 }
 
 /**
- * Returns true when the given address is the zero address (used to denote native CELO).
+ * Returns true when the given value is the EVM zero address
+ * (`0x0000…0000`). The contract uses this sentinel to denote native CELO
+ * escrows, so this helper is the canonical way to detect that case without
+ * hard-coding the address string. Comparison is case-insensitive.
  */
 export function isZeroAddress(value: string | null | undefined): boolean {
   if (!value) return false;
