@@ -77,6 +77,14 @@ export function assertAddress(value: string | undefined | null, label = "address
   return getAddress(value);
 }
 
+/**
+ * Returns a shortened EVM address like 0x1234...abcd for UI display.
+ */
+export function shortenAddress(address: Address | string, head = 6, tail = 4): string {
+  if (!address) return "";
+  return `${address.slice(0, head)}...${address.slice(-tail)}`;
+}
+
 export function normalizeText(value: string | undefined | null, fallback = ""): string {
   return (value ?? fallback).replace(/\s+/g, " ").trim().slice(0, 180);
 }
