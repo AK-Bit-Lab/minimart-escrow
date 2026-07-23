@@ -121,6 +121,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         tvlByToken[token] += amount;
     }
 
+    /// @notice Buyer-only action that releases the escrow funds to the seller.
     function release(uint256 escrowId) external nonReentrant {
         Escrow storage escrow = _escrowFunded(escrowId);
         require(msg.sender == escrow.buyer, "ONLY_BUYER");
