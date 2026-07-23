@@ -226,6 +226,12 @@ export function createDealHash(input: {
   return keccak256(stringToBytes(payload));
 }
 
+/**
+ * Hand-maintained ABI for the MiniMarketEscrow contract. Kept in sync with
+ * `contracts/MiniMarketEscrow.sol` so the SDK can encode/decode calls without
+ * importing the artifact. When adding new public/external functions or
+ * read-only getters to the contract, mirror them here.
+ */
 export const MINI_MARKET_ESCROW_ABI = [
   {
     type: "constructor",
