@@ -11,13 +11,21 @@ import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 contract MiniMarketEscrow is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
+    /// @notice Lifecycle states for an escrow deal.
     enum EscrowStatus {
+        /// @dev Slot has never been written.
         None,
+        /// @dev Buyer has funded the escrow; awaiting release, refund, or dispute.
         Funded,
+        /// @dev Buyer released funds to the seller.
         Released,
+        /// @dev Funds were refunded to the buyer.
         Refunded,
+        /// @dev A party opened a dispute; awaiting arbiter resolution.
         Disputed,
+        /// @dev Arbiter resolved the dispute in favor of the seller.
         ResolvedToSeller,
+        /// @dev Arbiter resolved the dispute in favor of the buyer.
         ResolvedToBuyer
     }
 
