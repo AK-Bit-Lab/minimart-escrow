@@ -72,6 +72,11 @@ export function symbolForTokenAddress(tokenAddress: Address | null | undefined):
   return null;
 }
 
+/**
+ * Human-readable escrow lifecycle states. Mirrors the on-chain `EscrowStatus`
+ * enum so the SDK can map numeric values to labels without re-exporting the
+ * Solidity type.
+ */
 export type EscrowStatus =
   | "None"
   | "Funded"
