@@ -971,8 +971,5 @@ function readError(error: unknown, fallback: string) {
   if (lower.includes("insufficient funds") || lower.includes("not enough gas") || lower.includes("gas balance")) {
     return "Connected wallet does not have enough balance for value and gas.";
   }
-  if (!isAddress(escrowContractAddress)) {
-    return "Escrow contract address is missing or invalid.";
-  }
   return compact.length > 300 ? `${compact.slice(0, 300)}...` : compact;
 }
