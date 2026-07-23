@@ -121,7 +121,10 @@ export function assertAddress(value: string | undefined | null, label = "address
 }
 
 /**
- * Returns a shortened EVM address like 0x1234...abcd for UI display.
+ * Returns a shortened EVM address like `0x1234...abcd` for compact UI display.
+ * `head` controls the number of leading characters kept (default 6, including
+ * the `0x` prefix) and `tail` controls the trailing characters (default 4).
+ * Returns an empty string when the input is falsy.
  */
 export function shortenAddress(address: Address | string, head = 6, tail = 4): string {
   if (!address) return "";
