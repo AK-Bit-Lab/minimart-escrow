@@ -46,6 +46,20 @@ export const MINI_STABLECOINS = {
 
 export type EscrowTokenSymbol = keyof typeof MINI_STABLECOINS | "CELO";
 
+/**
+ * Returns the EscrowTokenSymbol for a given token address, or null when unknown.
+ * CELO is represented by the zero address.
+ */
+export function symbolForTokenAddress(tokenAddress: Address | null | undefined): EscrowTokenSymbol | null {
+  if (!tokenAddress) return null;
+  if (tokenAddress.toLowerCase() === "0x0000000000000000000000000000000000000000") return "CELO";
+  const lower = tokenAddress.toLowerCase();
+  for (const key of Object.keys(MINI_STABLECOINS) as EscrowTokenSymbol[]) {
+    if (MINI_STABLECOINS[key].address.toLowerCase() === lower) return key;
+  }
+  return null;
+}
+
 export type EscrowStatus =
   | "None"
   | "Funded"
