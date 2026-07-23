@@ -23,6 +23,12 @@ export const MINI_DEFAULT_ARBITER = "0x0000000000000000000000000000000000000000"
  */
 export const MINI_DEAL_HASH_VERSION = "mini-market-escrow-v1";
 
+/**
+ * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
+ * production Celo network (chain id 42220); `sepolia` is the public testnet
+ * (chain id 11142220). Use these constants when constructing viem clients
+ * or building block-explorer links.
+ */
 export const MINI_CHAIN = {
   mainnet: {
     id: 42220,
