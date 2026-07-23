@@ -11,6 +11,12 @@ import {
   type WalletClient,
 } from "viem";
 
+/**
+ * Default arbiter address used when a buyer does not specify one.
+ * Set to the zero address so callers can detect "use contract owner" intent.
+ */
+export const MINI_DEFAULT_ARBITER = "0x0000000000000000000000000000000000000000" as Address;
+
 export const MINI_CHAIN = {
   mainnet: {
     id: 42220,
