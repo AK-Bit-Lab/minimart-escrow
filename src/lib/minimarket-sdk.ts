@@ -418,3 +418,28 @@ export async function readEscrow(input: {
     status: Number(raw[7]),
   };
 }
+
+/**
+ * Reads the aggregate market metrics for a given token from the contract.
+ */
+export async function readMarketSnapshot(input: {
+  publicClient: import("viem").PublicClient;
+  escrowAddress: Address;
+  token: Address;
+}) {
+  const raw = (await input.publicClient.readContract({
+    address: input.escrowAddress,
+    abi: MINI_MARKET_ESCROW_ABI,
+    functionName: "marketSnapshot",
+    args: [input.token],
+  })) as readonly [bigint, bigint, bigint, bigint, bigint, bigint];
+
+  return {
+    escrowCount: raw[0],
+    closedCount: raw[1],
+    nativeTvl: raw[2],
+    nativeVolume: raw[3],
+    tokenTvl: raw[4],
+    tokenVolume: raw[5],
+  };
+}
