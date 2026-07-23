@@ -463,6 +463,11 @@ export async function refundEscrow(input: {
   });
 }
 
+/**
+ * Opens a dispute on a funded escrow, freezing it until the configured
+ * arbiter resolves it. Callable by the buyer or the seller. Returns the
+ * pending write contract request.
+ */
 export async function openEscrowDispute(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
