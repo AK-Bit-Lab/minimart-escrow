@@ -137,6 +137,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         _settleToBuyer(escrowId, EscrowStatus.Refunded);
     }
 
+    /// @notice Marks a funded escrow as disputed. Callable by either counterparty.
     function openDispute(uint256 escrowId) external {
         Escrow storage escrow = _escrowFunded(escrowId);
         require(msg.sender == escrow.buyer || msg.sender == escrow.seller, "ONLY_PARTIES");
