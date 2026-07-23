@@ -220,6 +220,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         emit EscrowSettled(escrowId, status, escrow.buyer, escrow.token, escrow.amount);
     }
 
+    /// @dev Subtracts `amount` from the TVL bucket matching `token` (native or ERC20).
     function _decreaseTvl(address token, uint256 amount) internal {
         if (token == address(0)) {
             tvlNative -= amount;
