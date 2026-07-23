@@ -180,6 +180,12 @@ export function formatEscrowAmount(value: bigint, symbol: EscrowTokenSymbol): st
   return trimmed ? `${whole}.${trimmed}` : whole;
 }
 
+/**
+ * Builds a deterministic keccak256 deal hash from the canonical escrow inputs.
+ * The hash is used as the on-chain `dealHash` so the same deal parameters
+ * always resolve to the same escrow id. Includes a version tag so future
+ * format changes can be detected and old hashes rejected.
+ */
 export function createDealHash(input: {
   buyer: string;
   seller: string;
