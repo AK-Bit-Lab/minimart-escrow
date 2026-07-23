@@ -44,6 +44,12 @@ export const MINI_CHAIN = {
   },
 } as const;
 
+/**
+ * Canonical metadata for the stablecoins supported by the escrow contract on
+ * Celo mainnet. Each entry exposes the on-chain `address`, the human-readable
+ * `symbol`, and the token `decimals` used by `parseEscrowAmount` /
+ * `formatEscrowAmount`. Update these values when adding new supported tokens.
+ */
 export const MINI_STABLECOINS = {
   USDm: {
     symbol: "USDm",
