@@ -79,8 +79,10 @@ export const MINI_STABLECOINS = {
 export type EscrowTokenSymbol = keyof typeof MINI_STABLECOINS | "CELO";
 
 /**
- * Returns the EscrowTokenSymbol for a given token address, or null when unknown.
- * CELO is represented by the zero address.
+ * Reverse-lookup helper: returns the `EscrowTokenSymbol` for a given token
+ * address, or `null` when the address is not one of the supported tokens.
+ * The zero address maps to "CELO" (native value); null/undefined inputs
+ * also return `null` so callers can safely pass untrusted values.
  */
 export function symbolForTokenAddress(tokenAddress: Address | null | undefined): EscrowTokenSymbol | null {
   if (!tokenAddress) return null;
