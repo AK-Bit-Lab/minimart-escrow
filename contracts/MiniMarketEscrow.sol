@@ -50,6 +50,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
     mapping(address token => uint256 amount) public totalVolumeByToken;
     mapping(uint256 escrowId => Escrow escrow) public escrows;
 
+    /// @notice Emitted when a new escrow is created and funded.
     event EscrowCreated(
         uint256 indexed escrowId,
         address indexed buyer,
@@ -59,7 +60,9 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         address arbiter,
         bytes32 dealHash
     );
+    /// @notice Emitted when a counterparty opens a dispute on a funded escrow.
     event EscrowDisputed(uint256 indexed escrowId, address indexed raisedBy);
+    /// @notice Emitted when an escrow is settled (released, refunded, or resolved).
     event EscrowSettled(
         uint256 indexed escrowId,
         EscrowStatus indexed status,
