@@ -120,6 +120,13 @@ export function isZeroAddress(value: string | null | undefined): boolean {
   return value.toLowerCase() === "0x0000000000000000000000000000000000000000";
 }
 
+/**
+ * Normalizes a user-entered amount string for use with parseUnits:
+ * - strips thousands separators (commas),
+ * - trims whitespace,
+ * - enforces a positive decimal with at most 18 fractional digits,
+ * - throws a descriptive error when the input is malformed or non-positive.
+ */
 export function normalizeAmount(value: string): string {
   const normalized = value.replace(/,/g, "").trim();
   if (!/^\d+(\.\d{1,18})?$/.test(normalized)) {
