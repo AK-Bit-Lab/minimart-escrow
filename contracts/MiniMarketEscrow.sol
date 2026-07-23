@@ -229,6 +229,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         }
     }
 
+    /// @dev Adds `amount` to the lifetime volume bucket matching `token` (native or ERC20).
     function _increaseVolume(address token, uint256 amount) internal {
         if (token == address(0)) {
             totalVolumeNative += amount;
