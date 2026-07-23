@@ -56,6 +56,10 @@ export const MINI_STABLECOINS = {
   },
 } as const;
 
+/**
+ * Union of supported escrow token symbols. Includes the three configured
+ * stablecoins (USDm, USDC, USDT) plus "CELO" for native value transfers.
+ */
 export type EscrowTokenSymbol = keyof typeof MINI_STABLECOINS | "CELO";
 
 /**
