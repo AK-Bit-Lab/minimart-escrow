@@ -41,13 +41,20 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         EscrowStatus status;
     }
 
+    /// @notice Total number of escrows ever created (also serves as the next escrow id).
     uint256 public totalEscrows;
+    /// @notice Total number of escrows that have been released, refunded, or resolved.
     uint256 public totalClosedEscrows;
+    /// @notice Current CELO value locked in active escrows.
     uint256 public tvlNative;
+    /// @notice Lifetime CELO volume settled through the contract.
     uint256 public totalVolumeNative;
 
+    /// @notice Current value of each ERC20 token locked in active escrows.
     mapping(address token => uint256 amount) public tvlByToken;
+    /// @notice Lifetime volume of each ERC20 token settled through the contract.
     mapping(address token => uint256 amount) public totalVolumeByToken;
+    /// @notice Stored escrow records keyed by escrow id.
     mapping(uint256 escrowId => Escrow escrow) public escrows;
 
     /// @notice Emitted when a new escrow is created and funded.
