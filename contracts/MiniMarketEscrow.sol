@@ -146,6 +146,8 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         emit EscrowDisputed(escrowId, msg.sender);
     }
 
+    /// @notice Resolves a disputed escrow by paying the seller or refunding the buyer.
+    /// @param releaseToSeller True to release funds to the seller, false to refund the buyer.
     function resolveDispute(uint256 escrowId, bool releaseToSeller) external nonReentrant {
         Escrow storage escrow = escrows[escrowId];
         require(escrow.status == EscrowStatus.Disputed, "NOT_DISPUTED");
