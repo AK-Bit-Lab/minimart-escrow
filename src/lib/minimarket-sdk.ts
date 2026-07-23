@@ -570,8 +570,10 @@ export function statusLabel(status: number): EscrowStatus {
 }
 
 /**
- * Reads a single escrow record from the contract and returns a typed object.
- * Returns null when the slot has never been written (buyer is the zero address).
+ * Reads a single escrow record from the contract and returns a typed object
+ * with named fields (buyer, seller, arbiter, token, amount, dealHash,
+ * createdAt, status). Returns `null` when the storage slot has never been
+ * written, which is detected by checking that the buyer is the zero address.
  */
 export async function readEscrow(input: {
   publicClient: import("viem").PublicClient;
