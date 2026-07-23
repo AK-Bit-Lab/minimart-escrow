@@ -12,8 +12,10 @@ import {
 } from "viem";
 
 /**
- * Default arbiter address used when a buyer does not specify one.
- * Set to the zero address so callers can detect "use contract owner" intent.
+ * Sentinel value used as the `arbiter` argument when a buyer does not want
+ * to nominate a specific arbiter. The contract treats this as "fall back to
+ * the contract owner", so callers can detect the intent by comparing against
+ * this constant instead of hard-coding the zero address.
  */
 export const MINI_DEFAULT_ARBITER = "0x0000000000000000000000000000000000000000" as Address;
 
