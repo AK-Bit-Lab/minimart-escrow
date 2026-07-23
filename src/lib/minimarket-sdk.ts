@@ -348,6 +348,11 @@ export const MINI_MARKET_ESCROW_ABI = [
   { type: "receive", stateMutability: "payable" },
 ] as const;
 
+/**
+ * Approves the escrow contract to pull `amount` of an ERC-20 token on behalf
+ * of the connected wallet. Must be called before `createTokenEscrow` for
+ * non-zero amounts. Returns the pending write contract request.
+ */
 export async function approveEscrowToken(input: {
   walletClient: WalletClient;
   tokenAddress: Address;
