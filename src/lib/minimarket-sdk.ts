@@ -17,6 +17,12 @@ import {
  */
 export const MINI_DEFAULT_ARBITER = "0x0000000000000000000000000000000000000000" as Address;
 
+/**
+ * Version tag included in the deal hash payload. Bump when changing the hash format
+ * so old hashes can be detected and rejected.
+ */
+export const MINI_DEAL_HASH_VERSION = "mini-market-escrow-v1";
+
 export const MINI_CHAIN = {
   mainnet: {
     id: 42220,
