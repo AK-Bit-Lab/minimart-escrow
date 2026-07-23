@@ -605,7 +605,10 @@ export async function readEscrow(input: {
 }
 
 /**
- * Reads the aggregate market metrics for a given token from the contract.
+ * Reads the aggregate market metrics for a given token from the contract and
+ * returns a typed object with escrowCount, closedCount, nativeTvl,
+ * nativeVolume, tokenTvl and tokenVolume. Pass the zero address to read the
+ * native (CELO) bucket, or a stablecoin address to read that token's bucket.
  */
 export async function readMarketSnapshot(input: {
   publicClient: import("viem").PublicClient;
