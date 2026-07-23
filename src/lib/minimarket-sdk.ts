@@ -79,6 +79,17 @@ export function normalizeAmount(value: string): string {
   return normalized;
 }
 
+/**
+ * Returns true when the input string is a valid escrow amount (non-empty, positive, decimal).
+ * Does not throw; use this for input gating before calling normalizeAmount.
+ */
+export function isValidEscrowAmount(value: string | undefined | null): boolean {
+  if (!value) return false;
+  const normalized = value.replace(/,/g, "").trim();
+  if (!/^\d+(\.\d{1,18})?$/.test(normalized)) return false;
+  return Number(normalized) > 0;
+}
+
 export function decimalsForSymbol(symbol: EscrowTokenSymbol): number {
   if (symbol === "CELO") return 18;
   return MINI_STABLECOINS[symbol].decimals;
