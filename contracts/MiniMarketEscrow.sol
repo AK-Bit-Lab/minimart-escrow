@@ -170,6 +170,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         tokenVolume = totalVolumeByToken[token];
     }
 
+    /// @dev Allocates a new escrow id, stores the deal, and emits EscrowCreated.
     function _createEscrow(
         address buyer,
         address seller,
