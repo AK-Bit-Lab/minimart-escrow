@@ -63,6 +63,11 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         require(initialOwner_ != address(0), "OWNER_ZERO");
     }
 
+    /// @notice Locks native CELO into a new escrow for `seller` with optional `arbiter`.
+    /// @param seller Recipient address for the released funds.
+    /// @param arbiter Address authorized to resolve disputes; defaults to the owner when zero.
+    /// @param dealHash Off-chain deal identifier hashed by the buyer.
+    /// @return escrowId Newly assigned escrow id.
     function createNativeEscrow(
         address seller,
         address arbiter,
