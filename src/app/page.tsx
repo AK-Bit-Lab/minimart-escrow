@@ -954,6 +954,13 @@ async function ensureCeloNetwork(provider: EthereumProvider) {
   }
 }
 
+/**
+ * Normalizes an unknown thrown value into a short, user-friendly error string.
+ * - Falls back to `fallback` when no message can be extracted.
+ * - Maps common wallet errors (user rejection, insufficient funds) to
+ *   friendlier copy so the UI does not leak raw RPC strings.
+ * - Truncates very long messages to keep the toast compact.
+ */
 function readError(error: unknown, fallback: string) {
   let message = fallback;
   if (error instanceof Error && error.message) {
