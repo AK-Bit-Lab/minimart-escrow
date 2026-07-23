@@ -101,6 +101,13 @@ export function shortenAddress(address: Address | string, head = 6, tail = 4): s
   return `${address.slice(0, head)}...${address.slice(-tail)}`;
 }
 
+/**
+ * Normalizes free-form text input (deal labels, descriptions) by:
+ * - falling back to `fallback` when the input is null/undefined/empty,
+ * - collapsing all whitespace runs into single spaces,
+ * - trimming leading/trailing whitespace,
+ * - capping the length at 180 characters to keep on-chain deal hashes stable.
+ */
 export function normalizeText(value: string | undefined | null, fallback = ""): string {
   return (value ?? fallback).replace(/\s+/g, " ").trim().slice(0, 180);
 }
