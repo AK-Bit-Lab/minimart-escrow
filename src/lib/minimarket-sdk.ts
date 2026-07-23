@@ -385,3 +385,36 @@ const STATUS_LABELS: Record<number, EscrowStatus> = {
 export function statusLabel(status: number): EscrowStatus {
   return STATUS_LABELS[status] ?? "None";
 }
+
+/**
+ * Reads a single escrow record from the contract and returns a typed object.
+ * Returns null when the slot has never been written (buyer is the zero address).
+ */
+export async function readEscrow(input: {
+  publicClient: import("viem").PublicClient;
+  escrowAddress: Address;
+  escrowId: bigint;
+}) {
+  const raw = (await input.publicClient.readContract({
+    address: input.escrowAddress,
+    abi: MINI_MARKET_ESCROW_ABI,
+    functionName: "escrows",
+    args: [input.escrowId],
+  })) as readonly [Address, Address, Address, Address, bigint, Hex, bigint, number];
+
+  if (raw[0].toLowerCase() === "0x0000000000000000000000000000000000000000") {
+    return null;
+  }
+
+  return {
+    escrowId: input.escrowId,
+    buyer: raw[0],
+    seller: raw[1],
+    arbiter: raw[2],
+    token: raw[3],
+    amount: raw[4],
+    dealHash: raw[5],
+    createdAt: raw[6],
+    status: Number(raw[7]),
+  };
+}
