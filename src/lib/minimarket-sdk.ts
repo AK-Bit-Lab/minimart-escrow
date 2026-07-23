@@ -160,6 +160,11 @@ export function decimalsForSymbol(symbol: EscrowTokenSymbol): number {
   return MINI_STABLECOINS[symbol].decimals;
 }
 
+/**
+ * Parses a user-entered decimal amount into the raw bigint representation
+ * expected by the escrow contract, using the correct decimals for `symbol`.
+ * Throws when the amount is malformed or non-positive.
+ */
 export function parseEscrowAmount(amount: string, symbol: EscrowTokenSymbol): bigint {
   return parseUnits(normalizeAmount(amount), decimalsForSymbol(symbol));
 }
