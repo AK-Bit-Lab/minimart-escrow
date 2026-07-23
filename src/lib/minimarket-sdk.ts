@@ -395,6 +395,12 @@ export async function createNativeEscrow(input: {
   });
 }
 
+/**
+ * Creates a new escrow funded with an ERC-20 token. The caller must have
+ * approved the escrow contract to pull `amount` of `tokenAddress` first
+ * (see `approveEscrowToken`). `dealHash` should be produced via
+ * `createDealHash` so the same deal parameters always resolve to the same id.
+ */
 export async function createTokenEscrow(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
