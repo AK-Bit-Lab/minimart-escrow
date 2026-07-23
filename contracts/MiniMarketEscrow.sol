@@ -129,6 +129,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         _settleToSeller(escrowId, EscrowStatus.Released);
     }
 
+    /// @notice Refunds the escrow to the buyer. Callable by the seller, arbiter, or owner.
     function refund(uint256 escrowId) external nonReentrant {
         Escrow storage escrow = _escrowFunded(escrowId);
         require(msg.sender == escrow.seller || msg.sender == escrow.arbiter || msg.sender == owner(), "NOT_AUTHORIZED");
