@@ -68,6 +68,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         uint256 amount
     );
 
+    /// @param initialOwner_ Address that will own the contract and act as default arbiter.
     constructor(address initialOwner_) Ownable(initialOwner_) {
         require(initialOwner_ != address(0), "OWNER_ZERO");
     }
