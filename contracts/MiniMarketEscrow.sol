@@ -29,6 +29,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         ResolvedToBuyer
     }
 
+    /// @notice Stored escrow deal record.
     struct Escrow {
         address buyer;
         address seller;
