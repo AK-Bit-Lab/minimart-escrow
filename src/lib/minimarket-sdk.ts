@@ -1,5 +1,6 @@
 import {
   erc20Abi,
+  formatUnits,
   getAddress,
   isAddress,
   keccak256,
@@ -97,6 +98,17 @@ export function decimalsForSymbol(symbol: EscrowTokenSymbol): number {
 
 export function parseEscrowAmount(amount: string, symbol: EscrowTokenSymbol): bigint {
   return parseUnits(normalizeAmount(amount), decimalsForSymbol(symbol));
+}
+
+/**
+ * Formats a raw token amount (bigint) into a human-readable string with up to 4 fraction digits.
+ * Trailing zeros in the fractional part are trimmed.
+ */
+export function formatEscrowAmount(value: bigint, symbol: EscrowTokenSymbol): string {
+  const raw = formatUnits(value, decimalsForSymbol(symbol));
+  const [whole, fraction = ""] = raw.split(".");
+  const trimmed = fraction.slice(0, 4).replace(/0+$/, "");
+  return trimmed ? `${whole}.${trimmed}` : whole;
 }
 
 export function createDealHash(input: {
