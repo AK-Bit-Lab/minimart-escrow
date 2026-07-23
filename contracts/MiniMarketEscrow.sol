@@ -196,6 +196,7 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         emit EscrowCreated(escrowId, buyer, seller, token, amount, arbiter, dealHash);
     }
 
+    /// @dev Settles an escrow to the seller, updating TVL, volume, and status.
     function _settleToSeller(uint256 escrowId, EscrowStatus status) internal {
         Escrow storage escrow = escrows[escrowId];
         _decreaseTvl(escrow.token, escrow.amount);
