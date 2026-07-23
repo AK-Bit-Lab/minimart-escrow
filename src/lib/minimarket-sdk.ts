@@ -89,6 +89,14 @@ export function normalizeText(value: string | undefined | null, fallback = ""): 
   return (value ?? fallback).replace(/\s+/g, " ").trim().slice(0, 180);
 }
 
+/**
+ * Returns true when the given address is the zero address (used to denote native CELO).
+ */
+export function isZeroAddress(value: string | null | undefined): boolean {
+  if (!value) return false;
+  return value.toLowerCase() === "0x0000000000000000000000000000000000000000";
+}
+
 export function normalizeAmount(value: string): string {
   const normalized = value.replace(/,/g, "").trim();
   if (!/^\d+(\.\d{1,18})?$/.test(normalized)) {
