@@ -88,6 +88,14 @@ contract MiniMarketEscrow is Ownable, ReentrancyGuard {
         tvlNative += msg.value;
     }
 
+    /// @notice Locks `amount` of ERC20 `token` into a new escrow for `seller`.
+    /// @dev Caller must have approved the contract to spend at least `amount` of `token` first.
+    /// @param seller Recipient address for the released funds.
+    /// @param arbiter Address authorized to resolve disputes; defaults to the owner when zero.
+    /// @param token ERC20 token address used for funding.
+    /// @param amount Token amount in the token's smallest unit.
+    /// @param dealHash Off-chain deal identifier hashed by the buyer.
+    /// @return escrowId Newly assigned escrow id.
     function createTokenEscrow(
         address seller,
         address arbiter,
