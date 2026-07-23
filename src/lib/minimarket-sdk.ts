@@ -484,6 +484,12 @@ export async function openEscrowDispute(input: {
   });
 }
 
+/**
+ * Resolves a disputed escrow. Only the configured arbiter (or the contract
+ * owner when no arbiter was set) may call this. When `releaseToSeller` is
+ * true the funds go to the seller; otherwise they are refunded to the buyer.
+ * Returns the pending write contract request.
+ */
 export async function resolveEscrowDispute(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
