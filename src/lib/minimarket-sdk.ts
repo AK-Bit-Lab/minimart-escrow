@@ -517,6 +517,11 @@ const STATUS_LABELS: Record<number, EscrowStatus> = {
   6: "ResolvedToBuyer",
 };
 
+/**
+ * Maps the numeric escrow status returned by the contract to a human-readable
+ * label. Unknown values fall back to "None" so the UI never crashes on a
+ * future status the SDK has not been updated for yet.
+ */
 export function statusLabel(status: number): EscrowStatus {
   return STATUS_LABELS[status] ?? "None";
 }
