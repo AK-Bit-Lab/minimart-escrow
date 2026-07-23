@@ -109,8 +109,10 @@ export type EscrowStatus =
   | "ResolvedToBuyer";
 
 /**
- * Validates that `value` is a checksummed EVM address and returns it.
- * Throws a descriptive error when the value is missing or malformed.
+ * Validates that `value` is a valid EVM address and returns it in checksummed
+ * form. Throws a descriptive error (prefixed with `label`) when the value is
+ * missing, empty, or not a valid address. Use this at SDK entry points to
+ * fail fast on bad input instead of letting viem throw a less helpful error.
  */
 export function assertAddress(value: string | undefined | null, label = "address"): Address {
   if (!value || !isAddress(value)) {
