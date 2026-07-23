@@ -442,6 +442,11 @@ export async function releaseEscrow(input: {
   });
 }
 
+/**
+ * Refunds the funds of a funded escrow back to the buyer. Callable by the
+ * seller (signals cancellation) or by the configured arbiter. Returns the
+ * pending write contract request.
+ */
 export async function refundEscrow(input: {
   walletClient: WalletClient;
   escrowAddress: Address;
