@@ -161,7 +161,7 @@ export function createDealHash(input: {
   symbol: EscrowTokenSymbol;
 }): Hex {
   const payload = [
-    "mini-market-escrow-v1",
+    MINI_DEAL_HASH_VERSION,
     input.buyer.toLowerCase(),
     input.seller.toLowerCase(),
     normalizeText(input.label, "Escrow deal").toLowerCase(),
