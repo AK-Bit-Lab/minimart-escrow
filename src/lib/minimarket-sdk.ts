@@ -81,6 +81,10 @@ export type EscrowStatus =
   | "ResolvedToSeller"
   | "ResolvedToBuyer";
 
+/**
+ * Validates that `value` is a checksummed EVM address and returns it.
+ * Throws a descriptive error when the value is missing or malformed.
+ */
 export function assertAddress(value: string | undefined | null, label = "address"): Address {
   if (!value || !isAddress(value)) {
     throw new Error(`${label} is not a valid EVM address`);
