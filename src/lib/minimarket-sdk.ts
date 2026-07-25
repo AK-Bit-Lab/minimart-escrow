@@ -284,7 +284,7 @@ export function createDealHash(input: {
     normalizeText(input.label, MINI_DEAL_HASH_FALLBACK_LABEL).toLowerCase(),
     normalizeAmount(input.amount),
     input.symbol,
-  ].join("|");
+  ].join(MINI_DEAL_HASH_SEPARATOR);
 
   return keccak256(stringToBytes(payload));
 }
