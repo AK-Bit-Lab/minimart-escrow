@@ -49,6 +49,13 @@ export const MINI_MAX_LABEL_LENGTH = 180;
 export const MINI_MAX_AMOUNT_DECIMALS = 18;
 
 /**
+ * Maximum number of fractional digits shown by `formatEscrowAmount`. The
+ * helper truncates beyond this and trims trailing zeros so the UI stays
+ * compact (e.g. `1.5` instead of `1.5000000`).
+ */
+export const MINI_DISPLAY_DECIMALS = 4;
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
