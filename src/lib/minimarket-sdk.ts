@@ -71,6 +71,18 @@ export const MINI_DEAL_HASH_FALLBACK_LABEL = "Escrow deal";
 export const MINI_DEAL_HASH_SEPARATOR = "|";
 
 /**
+ * Default number of leading characters (including the `0x` prefix) kept by
+ * `shortenAddress` when rendering compact addresses in the UI.
+ */
+export const MINI_DEFAULT_ADDRESS_HEAD = 6;
+
+/**
+ * Default number of trailing characters kept by `shortenAddress` when
+ * rendering compact addresses in the UI.
+ */
+export const MINI_DEFAULT_ADDRESS_TAIL = 4;
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
