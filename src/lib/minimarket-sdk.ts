@@ -42,6 +42,13 @@ export const MINI_DEAL_HASH_VERSION = "mini-market-escrow-v1";
 export const MINI_MAX_LABEL_LENGTH = 180;
 
 /**
+ * Maximum number of fractional digits accepted by `normalizeAmount` and
+ * `isValidEscrowAmount`. Matches the maximum decimals used by any supported
+ * token (CELO = 18) so no precision is lost when parsing user input.
+ */
+export const MINI_MAX_AMOUNT_DECIMALS = 18;
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
