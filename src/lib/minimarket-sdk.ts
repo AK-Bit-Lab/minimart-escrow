@@ -12,12 +12,19 @@ import {
 } from "viem";
 
 /**
+ * Canonical EVM zero address (`0x0000…0000`). Exposed as a constant so callers
+ * can compare against it without hard-coding the literal string. The contract
+ * uses this sentinel to denote native CELO escrows.
+ */
+export const MINI_ZERO_ADDRESS = "0x0000000000000000000000000000000000000000" as Address;
+
+/**
  * Sentinel value used as the `arbiter` argument when a buyer does not want
  * to nominate a specific arbiter. The contract treats this as "fall back to
  * the contract owner", so callers can detect the intent by comparing against
  * this constant instead of hard-coding the zero address.
  */
-export const MINI_DEFAULT_ARBITER = "0x0000000000000000000000000000000000000000" as Address;
+export const MINI_DEFAULT_ARBITER = MINI_ZERO_ADDRESS;
 
 /**
  * Version tag mixed into the deal hash payload. Bump this string whenever the
