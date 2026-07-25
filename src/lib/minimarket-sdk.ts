@@ -93,7 +93,7 @@ export type EscrowTokenSymbol = keyof typeof MINI_STABLECOINS | "CELO";
  */
 export function symbolForTokenAddress(tokenAddress: Address | null | undefined): EscrowTokenSymbol | null {
   if (!tokenAddress) return null;
-  if (tokenAddress.toLowerCase() === "0x0000000000000000000000000000000000000000") return "CELO";
+  if (tokenAddress.toLowerCase() === MINI_ZERO_ADDRESS.toLowerCase()) return "CELO";
   const lower = tokenAddress.toLowerCase();
   for (const key of Object.keys(MINI_STABLECOINS) as EscrowTokenSymbol[]) {
     if (MINI_STABLECOINS[key].address.toLowerCase() === lower) return key;
