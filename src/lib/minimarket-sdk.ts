@@ -596,7 +596,7 @@ export async function readEscrow(input: {
     args: [input.escrowId],
   })) as readonly [Address, Address, Address, Address, bigint, Hex, bigint, number];
 
-  if (raw[0].toLowerCase() === "0x0000000000000000000000000000000000000000") {
+  if (raw[0].toLowerCase() === MINI_ZERO_ADDRESS.toLowerCase()) {
     return null;
   }
 
