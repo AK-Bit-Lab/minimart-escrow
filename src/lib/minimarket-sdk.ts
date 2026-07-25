@@ -185,7 +185,8 @@ export function isZeroAddress(value: string | null | undefined): boolean {
  */
 export function normalizeAmount(value: string): string {
   const normalized = value.replace(/,/g, "").trim();
-  if (!/^\d+(\.\d{1,18})?$/.test(normalized)) {
+  const pattern = new RegExp(`^\\d+(\\.\\d{1,${MINI_MAX_AMOUNT_DECIMALS}})?$`);
+  if (!pattern.test(normalized)) {
     throw new Error("Enter a valid amount");
   }
 
