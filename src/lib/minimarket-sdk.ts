@@ -35,6 +35,13 @@ export const MINI_DEFAULT_ARBITER = MINI_ZERO_ADDRESS;
 export const MINI_DEAL_HASH_VERSION = "mini-market-escrow-v1";
 
 /**
+ * Maximum length (in characters) of a deal label after normalization. The
+ * limit keeps on-chain deal hashes stable and prevents users from stuffing
+ * arbitrarily long strings into the `label` field.
+ */
+export const MINI_MAX_LABEL_LENGTH = 180;
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
