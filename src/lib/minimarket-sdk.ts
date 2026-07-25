@@ -56,6 +56,13 @@ export const MINI_MAX_AMOUNT_DECIMALS = 18;
 export const MINI_DISPLAY_DECIMALS = 4;
 
 /**
+ * Default label used by `createDealHash` when the caller does not supply
+ * one. Centralized so the fallback string is consistent across the SDK and
+ * any off-chain verifier.
+ */
+export const MINI_DEAL_HASH_FALLBACK_LABEL = "Escrow deal";
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
