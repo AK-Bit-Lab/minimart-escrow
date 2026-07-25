@@ -245,7 +245,7 @@ export function parseEscrowAmount(amount: string, symbol: EscrowTokenSymbol): bi
 export function formatEscrowAmount(value: bigint, symbol: EscrowTokenSymbol): string {
   const raw = formatUnits(value, decimalsForSymbol(symbol));
   const [whole, fraction = ""] = raw.split(".");
-  const trimmed = fraction.slice(0, 4).replace(/0+$/, "");
+  const trimmed = fraction.slice(0, MINI_DISPLAY_DECIMALS).replace(/0+$/, "");
   return trimmed ? `${whole}.${trimmed}` : whole;
 }
 
