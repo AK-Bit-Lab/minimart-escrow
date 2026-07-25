@@ -159,7 +159,7 @@ export function normalizeText(value: string | undefined | null, fallback = ""): 
  */
 export function isZeroAddress(value: string | null | undefined): boolean {
   if (!value) return false;
-  return value.toLowerCase() === "0x0000000000000000000000000000000000000000";
+  return value.toLowerCase() === MINI_ZERO_ADDRESS.toLowerCase();
 }
 
 /**
