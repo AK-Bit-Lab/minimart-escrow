@@ -206,7 +206,8 @@ export function normalizeAmount(value: string): string {
 export function isValidEscrowAmount(value: string | undefined | null): boolean {
   if (!value) return false;
   const normalized = value.replace(/,/g, "").trim();
-  if (!/^\d+(\.\d{1,18})?$/.test(normalized)) return false;
+  const pattern = new RegExp(`^\\d+(\\.\\d{1,${MINI_MAX_AMOUNT_DECIMALS}})?$`);
+  if (!pattern.test(normalized)) return false;
   return Number(normalized) > 0;
 }
 
