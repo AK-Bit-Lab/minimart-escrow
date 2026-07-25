@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support
+    url: https://github.com/AdekunleBamz/minimarket-escrow/blob/main/SUPPORT.md
+    about: Get help with usage, integration, or general questions.
+  - name: Security
+    url: https://github.com/AdekunleBamz/minimarket-escrow/blob/main/SECURITY.md
+    about: Report a security vulnerability privately.
+  - name: Discussions
+    url: https://github.com/AdekunleBamz/minimarket-escrow/discussions
+    about: Ask questions and discuss ideas with the community.
