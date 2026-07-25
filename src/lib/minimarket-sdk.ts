@@ -155,7 +155,7 @@ export function shortenAddress(address: Address | string, head = 6, tail = 4): s
  * - capping the length at 180 characters to keep on-chain deal hashes stable.
  */
 export function normalizeText(value: string | undefined | null, fallback = ""): string {
-  return (value ?? fallback).replace(/\s+/g, " ").trim().slice(0, 180);
+  return (value ?? fallback).replace(/\s+/g, " ").trim().slice(0, MINI_MAX_LABEL_LENGTH);
 }
 
 /**
