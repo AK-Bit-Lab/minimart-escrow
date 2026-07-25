@@ -183,7 +183,11 @@ export function assertAddress(value: string | undefined | null, label = "address
  * the `0x` prefix) and `tail` controls the trailing characters (default 4).
  * Returns an empty string when the input is falsy.
  */
-export function shortenAddress(address: Address | string, head = 6, tail = 4): string {
+export function shortenAddress(
+  address: Address | string,
+  head: number = MINI_DEFAULT_ADDRESS_HEAD,
+  tail: number = MINI_DEFAULT_ADDRESS_TAIL,
+): string {
   if (!address) return "";
   return `${address.slice(0, head)}...${address.slice(-tail)}`;
 }
