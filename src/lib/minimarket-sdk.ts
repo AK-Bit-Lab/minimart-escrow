@@ -273,7 +273,7 @@ export function createDealHash(input: {
     MINI_DEAL_HASH_VERSION,
     input.buyer.toLowerCase(),
     input.seller.toLowerCase(),
-    normalizeText(input.label, "Escrow deal").toLowerCase(),
+    normalizeText(input.label, MINI_DEAL_HASH_FALLBACK_LABEL).toLowerCase(),
     normalizeAmount(input.amount),
     input.symbol,
   ].join("|");
