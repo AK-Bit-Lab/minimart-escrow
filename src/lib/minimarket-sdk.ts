@@ -63,6 +63,14 @@ export const MINI_DISPLAY_DECIMALS = 4;
 export const MINI_DEAL_HASH_FALLBACK_LABEL = "Escrow deal";
 
 /**
+ * Field separator used by `createDealHash` when joining the canonical deal
+ * payload. Centralized so the separator can be changed in one place if the
+ * hash format ever needs to evolve. Must be a single character that cannot
+ * appear in any of the joined fields (addresses, labels, amounts, symbols).
+ */
+export const MINI_DEAL_HASH_SEPARATOR = "|";
+
+/**
  * Chain metadata for the Celo networks the SDK targets. `mainnet` is the
  * production Celo network (chain id 42220); `sepolia` is the public testnet
  * (chain id 11142220). Use these constants when constructing viem clients
