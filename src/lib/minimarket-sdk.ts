@@ -143,7 +143,10 @@ export function symbolForTokenAddress(tokenAddress: Address | null | undefined):
   if (!tokenAddress) return null;
   if (tokenAddress.toLowerCase() === MINI_ZERO_ADDRESS.toLowerCase()) return "CELO";
   const lower = tokenAddress.toLowerCase();
-  for (const key of Object.keys(MINI_STABLECOINS) as EscrowTokenSymbol[]) {
+  // Iterate only the stablecoin keys (the actual keys of MINI_STABLECOINS) so
+  // TypeScript can index the table without an unsafe cast. "CELO" is handled
+  // by the zero-address branch above and is not a key of MINI_STABLECOINS.
+  for (const key of Object.keys(MINI_STABLECOINS) as Array<keyof typeof MINI_STABLECOINS>) {
     if (MINI_STABLECOINS[key].address.toLowerCase() === lower) return key;
   }
   return null;
