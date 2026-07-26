@@ -57,4 +57,6 @@ Use [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) as the full productio
 
 Review [docs/SECURITY_NOTES.md](docs/SECURITY_NOTES.md) before changing contract or wallet settings.
 
-Keep release evidence linked by order id so support can match screenshots, explorer links, and audit notes quickly.
+## Documentation
+
+See [INDEX.md](INDEX.md) for a full documentation index.
