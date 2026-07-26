@@ -34,6 +34,12 @@ yarn-error.log*
 .env*
 !.env.example
 
+# Throwaway mainnet smoke-test scripts. The README inside
+# scripts/minimarket-mainnet-test/ explicitly states these are not part of
+# the published package and not committed to git; keep them out of the repo
+# so private keys and mainnet-only tooling never leak into history.
+scripts/minimarket-mainnet-test/
+
 # vercel
 .vercel
 
