@@ -22,7 +22,6 @@ import {
   erc20Abi,
   formatUnits,
   http,
-  isAddress,
   parseUnits,
   zeroAddress,
   type Address,
